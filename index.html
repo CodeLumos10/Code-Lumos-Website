@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Code Lumos | Your vision. Brought to light.</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="#home"> <span>✧</span> CODE LUMOS</a>
+        <button
+          class="theme menu"
+          aria-label="Toggle navigation"
+          onclick="document.querySelector('.links').classList.toggle('open')"
+        >
+          ☰
+        </button>
+        <div class="links">
+          <a href="#services">Services</a>
+          <a href="#work">Our work</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#about">About</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="theme" id="theme" aria-pressed="false">☀ Lumos</button>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="wrap hero">
+        <div>
+          <div class="eyebrow">Independent web design · New York</div>
+          <h1>Your vision.<br />Brought to <em>light.</em></h1>
+          <p>
+            Professional websites for small businesses with big ambitions.
+            Custom design, clear pricing and personal support — from your first
+            idea to launch.
+          </p>
+          <div class="actions">
+            <a class="btn" href="#contact">Start your project ↗</a>
+            <a class="btn secondary" href="#work">Explore our work</a>
+          </div>
+          <small>Free consultation. No pressure. No obligation.</small>
+        </div>
+        <div class="orb" aria-hidden="true">
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="ring"></div>
+          <div class="star">✧</div>
+          <span class="spark s1">✦</span>
+          <span class="spark s2">✧</span>
+          <span class="spark s3">✦</span>
+        </div>
+      </section>
+      <div class="trust">
+        <div><span>✓</span> Transparent pricing</div>
+        <div><span>✓</span> Mobile-first design</div>
+        <div><span>✓</span> Direct developer support</div>
+        <div><span>✓</span> Clear ownership terms</div>
+      </div>
+      <section class="wrap" id="services">
+        <div class="intro">
+          <div class="eyebrow">01 / What we do</div>
+          <h2>Everything you need to shine online.</h2>
+          <p>
+            Technology made simple, with solutions built around your business.
+          </p>
+        </div>
+        <div class="grid" id="servicesGrid"></div>
+      </section>
+      <section class="band" id="work">
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow">02 / Selected work</div>
+            <h2>Ideas taking shape.</h2>
+            <p>Explore the kinds of experiences Code Lumos is building.</p>
+          </div>
+          <div class="grid work">
+            <article class="card">
+              <div class="mock">
+                <small>BARBER WEBSITE CONCEPT</small>
+                <strong>Los The Hair Doctor</strong>
+                <small>Craft. Confidence. Style.</small>
+              </div>
+              <h3>Los The Hair Doctor</h3>
+              <p>
+                Project in development · Booking, gallery and admin tools
+                planned.
+              </p>
+            </article>
+            <article class="card">
+              <div class="mock alt">
+                <small>SMALL BUSINESS CONCEPT</small>
+                <strong>Built for business.</strong>
+                <small>A clearer online presence.</small>
+              </div>
+              <h3>Business website concept</h3>
+              <p>
+                Illustrative demo · Responsive design and customer inquiries.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap" id="pricing">
+        <div class="intro">
+          <div class="eyebrow">03 / Investment</div>
+          <h2>Clear pricing. Brighter possibilities.</h2>
+          <p>
+            Proposed starting packages. Your final quote is agreed before work
+            begins.
+          </p>
+        </div>
+        <div class="grid" id="prices"></div>
+        <p style="margin-top: 20px">
+          Optional maintenance from $35/month. Hosting, domains and third-party
+          fees are quoted separately.
+        </p>
+      </section>
+      <section class="band">
+        <div class="wrap">
+          <div class="intro">
+            <div class="eyebrow">04 / Our process</div>
+            <h2>From first spark to launch.</h2>
+          </div>
+          <div class="steps" id="steps"></div>
+        </div>
+      </section>
+      <section class="wrap split" id="about">
+        <div>
+          <div class="eyebrow">05 / Behind the light</div>
+          <h2>A real person behind every line of code.</h2>
+          <p>
+            Code Lumos is an independent web development business built on a
+            simple idea: getting a professional website should feel accessible,
+            personal and straightforward.
+          </p>
+          <p>
+            Based in New York, I work directly with clients to understand their
+            goals and bring their ideas to life.
+          </p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">The Code Lumos promise</div>
+          <h3>Clarity at every step.</h3>
+          <p>
+            Clear written quotes. Defined revisions. Transparent recurring
+            costs. Ownership and transfer terms explained before development
+            begins.
+          </p>
+          <p>
+            No confusing technical jargon. Just a shared vision and a clear
+            plan.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="faq">
+        <div class="wrap faq-container">
+          <div class="faq-heading">
+            <div class="eyebrow">06 / Frequently Asked Questions</div>
+
+            <h2>Clarity before commitment.</h2>
+
+            <p>Everything you need to feel confident getting started.</p>
+          </div>
+
+          <div class="faq-grid" id="faqs"></div>
+
+          <div class="faq-footer">
+            <p>
+              Still have questions?
+              <a href="#contact">Let's connect ↗</a>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap split" id="contact">
+        <div>
+          <div class="eyebrow">07 / Let's connect</div>
+          <h2>Every great idea starts with a spark.</h2>
+          <p>
+            Tell me about your business, even if you aren't sure what kind of
+            website you need yet.
+          </p>
+          <p>We'll discuss your goals, budget and the right next steps.</p>
+        </div>
+        <div class="card">
+          <form
+            id="inquiry"
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+          >
+            <label
+              >Your name<input required name="name" autocomplete="name" />
+            </label>
+            <label
+              >Business name<input
+                name="business"
+                autocomplete="organization"
+              />
+            </label>
+            <label for="email"
+              >Email address *<span id="email-feedback" aria-live="polite"
+                >Please enter an email address you can access.</span
+              >
+              <input
+                id="email"
+                required
+                type="email"
+                name="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                aria-describedby="email-feedback"
+              />
+            </label>
+            <label
+              >Project type<select name="type">
+                <option>Not sure yet</option>
+                <option>Single-page website</option>
+                <option>Business website</option>
+                <option>Booking or custom application</option>
+              </select>
+            </label>
+            <label
+              >Tell me about your project<textarea
+                required
+                name="message"
+                rows="4"
+              ></textarea>
+            </label>
+            <div hidden>
+              <label
+                >Leave this empty<input
+                  name="_gotcha"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+            <button class="btn" type="submit">Send inquiry ↗</button>
+            <small
+              >Your information will be used to respond to your project
+              inquiry.</small
+            >
+            <p id="status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      ✧ CODE LUMOS · Your vision. Brought to light.<br />
+      <small>© 2026 Code Lumos · Website concept preview</small>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
