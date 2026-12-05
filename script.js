@@ -14,3 +14,69 @@ form.onsubmit=async e=>{
  }catch(error){status.textContent='We could not send your inquiry. Please try again.';}
  finally{submit.disabled=false;submit.textContent='Send inquiry ↗';}
 };
+
+// CODE LUMOS — animated statistics and continuous testimonials
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(({target, isIntersecting}) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        const end = Number(target.dataset.count), start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now-start)/1100,1);
+          target.textContent = Math.round(end*(1-Math.pow(1-progress,3)));
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, {threshold: .5});
+    document.querySelectorAll('.cl-stat [data-count]').forEach(el => observer.observe(el));
+  }
+  // Add genuine approved reviews here: {name:'...', business:'...', quote:'...', rating:5}
+  const reviews = [];
+  // Preview with index.html?previewReviews=1. Never shown by default.
+  const preview = new URLSearchParams(location.search).get('previewReviews') === '1';
+  const samples = [
+    {name:'Website design',business:'Sample layout',quote:'Space for a genuine review about the website design experience.'},
+    {name:'Communication',business:'Sample layout',quote:'Space for genuine feedback about collaboration and communication.'},
+    {name:'Custom solutions',business:'Sample layout',quote:'Space for a genuine review about business tools and functionality.'}
+  ];
+  const items = preview ? samples : reviews;
+  if (!items.length) return;
+  const section = document.querySelector('#testimonials');
+  const track = document.querySelector('#cl-review-track');
+  const layout = section.querySelector('.cl-review-layout');
+  const toggle = document.querySelector('#cl-review-toggle');
+  section.hidden = false;
+  document.querySelector('#cl-review-note').hidden = !preview;
+  const group = document.createElement('div'); group.className = 'cl-review-group';
+  items.forEach(review => {
+    const card = document.createElement('article'); card.className = 'card cl-review-card';
+    const stars = document.createElement('div'); stars.className = 'cl-review-stars';
+    if (Number.isInteger(review.rating) && review.rating >= 1 && review.rating <= 5) {
+      stars.textContent = '★'.repeat(review.rating); stars.setAttribute('aria-label',`${review.rating} out of 5 stars`); card.append(stars);
+    }
+    const quote = document.createElement('p'); quote.textContent = review.quote;
+    const name = document.createElement('strong'); name.textContent = review.name;
+    const business = document.createElement('small'); business.style.display='block'; business.textContent=review.business;
+    card.append(quote,name,business); group.append(card);
+  });
+  track.append(group);
+  const clone = group.cloneNode(true); clone.setAttribute('aria-hidden','true'); track.append(clone);
+  // Avoid blank space when only a few reviews are available.
+  function updateMotion() {
+    const enough = group.offsetHeight >= section.querySelector('.cl-review-window').clientHeight;
+    toggle.hidden = !enough || reduced.matches;
+    if (!enough || reduced.matches) layout.classList.add('is-paused');
+    else layout.classList.toggle('is-paused',toggle.getAttribute('aria-pressed')==='true');
+  }
+  toggle.addEventListener('click', () => {
+    const paused = toggle.getAttribute('aria-pressed') !== 'true';
+    toggle.setAttribute('aria-pressed',String(paused));
+    toggle.textContent = paused ? 'Resume scrolling' : 'Pause scrolling';
+    updateMotion();
+  });
+  window.addEventListener('resize',updateMotion); reduced.addEventListener('change',updateMotion); updateMotion();
+})();

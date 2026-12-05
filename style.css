@@ -622,3 +622,42 @@ input[aria-invalid="true"] {
   margin: 0;
   font-size: 14px;
 }
+
+/* CODE LUMOS — Digital advantage, benefits, founder and testimonials */
+.cl-center { text-align: center; margin-inline: auto; }
+.cl-advantage { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 40px; }
+.cl-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; padding: 20px 0; background: radial-gradient(ellipse,var(--glow),transparent 70%); }
+.cl-stat { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); background: color-mix(in srgb,var(--panel) 75%,transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12px; box-shadow: 0 12px 40px #00000009; }
+.cl-stat:nth-child(even) { transform: translateY(-15px); }
+.cl-stat strong { color: var(--gold); font: clamp(25px,4vw,48px)/1.1 Georgia,serif; }
+.cl-stat > span { color: var(--muted); font-size: clamp(11px,1.5vw,15px); margin-top: 8px; }
+.cl-benefits { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.cl-benefits .card { background: var(--bg); text-align: center; transition: transform .25s,border-color .25s; }
+.cl-benefits .card:hover { transform: translateY(-5px); border-color: var(--gold); }
+.cl-icon { display: grid; place-items: center; width: 58px; height: 58px; border: 1px solid var(--gold); color: var(--gold); border-radius: 16px; margin: 0 auto 22px; font-size: 30px; }
+.cl-cta { margin-top: 28px; }
+.cl-founder { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+.cl-portrait { width: 100%; height: 100%; min-height: 300px; object-fit: cover; border-radius: 20px; }
+.cl-photo-placeholder { display: grid; place-content: center; text-align: center; background: radial-gradient(circle,var(--glow),var(--panel) 75%); border: 1px solid var(--line); }
+.cl-photo-placeholder span { font: 100px Georgia; color: var(--gold); }
+.cl-founder-copy { border-radius: 20px; padding: clamp(24px,4vw,48px); background: var(--button); color: var(--on); }
+.cl-founder-copy p,.cl-founder-copy .eyebrow { color: inherit; }
+.cl-founder-copy h3 { font: 38px Georgia; margin-top: 12px; }
+.cl-promise { margin-top: 20px; }
+.cl-promise p { margin-bottom: 0; }
+#testimonials[hidden] { display: none; }
+.cl-review-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 50px; }
+.cl-review-window { height: 420px; overflow: hidden; mask-image: linear-gradient(transparent,black 12%,black 88%,transparent); }
+.cl-review-track { --review-duration: 60s; animation: cl-scroll-down var(--review-duration) linear infinite; }
+.cl-review-group { display: grid; gap: 14px; padding-bottom: 14px; }
+.cl-review-card { min-height: 155px; background: var(--bg); }
+.cl-review-card p { margin: 12px 0; }
+.cl-review-stars { color: var(--gold); letter-spacing: 3px; }
+@keyframes cl-scroll-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.cl-review-window:hover .cl-review-track,.cl-review-window:focus-within .cl-review-track { animation-play-state: paused; }
+.cl-review-layout.is-paused .cl-review-window { overflow-y: auto; mask-image: none; }
+.cl-review-layout.is-paused .cl-review-track { animation: none; }
+.cl-review-layout.is-paused .cl-review-group[aria-hidden="true"] { display: none; }
+@media(max-width:800px) { .cl-advantage,.cl-founder,.cl-review-layout { grid-template-columns: 1fr; gap: 24px; } .cl-benefits { grid-template-columns: repeat(2,minmax(0,1fr)); } .cl-stats { max-width: 520px; width: 100%; margin: auto; } }
+@media(max-width:500px) { .cl-benefits { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) { .cl-review-window { overflow-y: auto; mask-image: none; } .cl-review-group[aria-hidden="true"] { display: none; } .cl-benefits .card:hover { transform: none; } }
