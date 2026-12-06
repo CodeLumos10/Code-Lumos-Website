@@ -351,6 +351,22 @@ form.onsubmit = async (e) => {
         "Professional branding",
         "SEO foundation"
       ]
+    }, 
+
+    {
+      title: "Rosey Bakery",
+      category: "Small Business Website",
+      status: "Concept",
+      image: "assets/projects/business-homepage.png",
+      description:
+        "A modern website concept designed to help small businesses showcase their services, establish credibility and generate customer inquiries.",
+      features: [
+        "Responsive design",
+        "Service pages",
+        "Contact forms",
+        "Professional branding",
+        "SEO foundation"
+      ]
     }
   ];
 
