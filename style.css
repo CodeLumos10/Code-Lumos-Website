@@ -1168,3 +1168,62 @@ input[aria-invalid="true"] {
     transform: none;
   }
 }
+
+/* =================================
+   SMOOTH FAQ DROPDOWN ANIMATION
+================================= */
+
+#faq details {
+    interpolate-size: allow-keywords;
+}
+
+#faq details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+
+    transition:
+        height 0.35s ease,
+        opacity 0.35s ease,
+        content-visibility 0.35s allow-discrete;
+}
+
+#faq details[open]::details-content {
+    height: auto;
+    opacity: 1;
+}
+
+/* Remove default arrow */
+
+#faq summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    list-style: none;
+}
+
+#faq summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Animated arrow */
+
+#faq summary::before {
+    content: "▸";
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+#faq details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    #faq details::details-content,
+    #faq summary::before {
+        transition: none;
+    }
+}
