@@ -244,7 +244,38 @@ const CL_PRICING = {
     update();
   }
   const form = $("inquiry");
-  if (form && params.get("quote") === "1") {
+  if (!form) return;
+  const type = form.elements.namedItem("type");
+  const typeField = $("project-type-field");
+  const message = form.elements.namedItem("message");
+  const slot = $("inquiry-estimate-slot");
+  const directLink = slot.firstElementChild.cloneNode(true);
+  const defaultHeading = $("inquiry-heading").textContent;
+  const defaultDescription = $("inquiry-description").textContent;
+  const defaultMessageLabel = $("message-label").textContent;
+  const defaultPlaceholder = message.placeholder;
+
+  function clearQuote() {
+    delete form.dataset.quote;
+    type.value = "Not sure yet";
+    type.disabled = false;
+    typeField.hidden = false;
+    message.required = true;
+    message.placeholder = defaultPlaceholder;
+    $("message-label").textContent = defaultMessageLabel;
+    $("inquiry-heading").textContent = defaultHeading;
+    $("inquiry-description").textContent = defaultDescription;
+    slot.replaceChildren(directLink.cloneNode(true));
+    const url = new URL(location.href);
+    for (const key of ["quote", "plan", "photo", "care", ...cfg.extras.map(e => e.id)]) {
+      url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, "", url);
+    form.dispatchEvent(new Event("cl:quote-changed"));
+  }
+  form.addEventListener("cl:clear-quote", clearQuote);
+
+  if (params.get("quote") === "1" && cfg.plans.some(p => p.id === params.get("plan"))) {
     const estimate = fromParams(params);
     const quoteData = {
       plan: estimate.plan.id,
@@ -254,41 +285,70 @@ const CL_PRICING = {
     };
     // Send selections (not browser-calculated prices). The Worker recalculates the estimate.
     form.dataset.quote = JSON.stringify(quoteData);
-    const type = form.elements.namedItem("type");
-    const message = form.elements.namedItem("message");
-    if (type) type.value = ({spark:"Single-page website",illuminate:"Business website",radiance:"Booking or custom application"})[estimate.plan.id];
+    type.value = estimate.plan.name;
+    type.disabled = true;
+    typeField.hidden = true;
     if (message) {
       message.required = false;
       message.placeholder = "Tell us anything else about your project (optional).";
-      document.getElementById("message-label").textContent = "Additional project details (optional)";
+      $("message-label").textContent = "Additional project details (optional)";
+      $("inquiry-heading").textContent = "Request your custom quote";
+      $("inquiry-description").textContent = "Review your estimate and enter your contact information.";
+
       const summary = document.createElement("details");
       summary.className = "cl-inquiry-estimate";
+      summary.open = true;
       const title = document.createElement("summary");
-      title.textContent = estimate.plan.name + " quote · " + money(estimate.total) + "+";
+      const heading = document.createElement("span");
+      heading.textContent = "Project estimate";
+      const total = document.createElement("strong");
+      total.textContent = money(estimate.total) + "+";
+      title.append(heading, total);
+
       const list = document.createElement("dl");
       list.className = "cl-price-list";
+      // Match the Worker email labels, counts and starting-price indicators.
       const rows = [
-        [estimate.plan.name + " package", money(estimate.plan.price) + "+"],
-        ["Photography", estimate.photo ? estimate.photo.name + " — " + money(estimate.photo.price) : "None"],
-        ...estimate.selected.map(e => [e.name + " × " + e.count, money(e.cost)]),
+        ["Website package", estimate.plan.name + " · " + money(estimate.plan.price) + "+"],
+        ["Photography", estimate.photo
+          ? estimate.photo.name + " · " + estimate.photo.count + " edited photos · " + money(estimate.photo.price)
+          : "None selected"],
+        ...estimate.selected.map(e => [e.name + " × " + e.count, money(e.cost) + (e.id === "extra-photos" ? "" : "+")]),
+        ["Estimated starting total", money(estimate.total) + "+"],
         ["Initial deposit (50%)", money(estimate.total * .5)],
         ["Design approval (25%)", money(estimate.total * .25)],
         ["Before launch (25%)", money(estimate.total * .25)],
-        ["Monthly care", estimate.care ? money(estimate.monthly) + "+/mo" : "Not selected"]
+        ["Monthly care", estimate.care ? money(estimate.monthly) + "+/month" : "Not selected"]
       ];
       for (const [label, value] of rows) {
         const row = document.createElement("div");
+        if (label === "Estimated starting total") row.className = "cl-quote-total";
         const dt = document.createElement("dt"), dd = document.createElement("dd");
-        dt.textContent = label; dd.textContent = value; row.append(dt, dd); list.append(row);
+        dt.textContent = label;
+        dd.textContent = value;
+        row.append(dt, dd);
+        list.append(row);
       }
       const note = document.createElement("small");
-      note.textContent = "Starting estimate only; final price is subject to scope, applicable taxes and third-party fees.";
-      summary.append(title, list, note);
+      note.textContent = "Starting estimate only — final price depends on project scope, applicable taxes and third-party fees. Not an invoice or binding agreement.";
       const edit = document.createElement("a");
       edit.href = "pricing.html?" + toParams(estimate).toString() + "#estimator";
       edit.className = "cl-edit-estimate";
       edit.textContent = "← Edit your pricing estimate";
-      message.closest("label").before(summary, edit);
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "cl-remove-estimate";
+      remove.textContent = "Remove estimate";
+      remove.addEventListener("click", () => {
+        if (form.getAttribute("aria-busy") === "true") return;
+        clearQuote();
+        type.focus();
+      });
+      const actions = document.createElement("div");
+      actions.className = "cl-estimate-actions";
+      actions.append(edit, remove);
+      summary.append(title, list, note, actions);
+      slot.replaceChildren(summary);
     }
   }
 })();

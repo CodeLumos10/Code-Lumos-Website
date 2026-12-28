@@ -1467,3 +1467,157 @@ body.dark #status[data-kind="error"] { color: #ffaaaa; }
 .cl-inquiry-estimate .cl-price-list { font-size: 13px; margin: 12px 0; }
 .cl-inquiry-estimate .cl-price-list dd { white-space: normal; text-align: right; overflow-wrap: anywhere; }
 .cl-inquiry-estimate .cl-price-list dt { min-width: 0; }
+
+/* Contact and quote form — matches the branded email hierarchy. */
+#contact {
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 4vw, 56px);
+}
+.cl-contact-card {
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 16px;
+}
+#inquiry { gap: 22px; }
+.cl-contact-heading {
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--gold);
+}
+.cl-contact-heading h3 { font-size: 24px; line-height: 1.25; margin: 0 0 7px; }
+.cl-contact-heading p { margin: 0; font-size: 14px; }
+.cl-contact-fields {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-width: 0;
+}
+.cl-contact-fields legend {
+  padding: 0;
+  margin-bottom: 12px;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+.cl-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
+}
+.cl-field-full { grid-column: 1 / -1; }
+#inquiry label { display: block; min-width: 0; line-height: 1.55; }
+.cl-optional { color: var(--muted); font-size: 12px; font-weight: 400; }
+#inquiry input, #inquiry textarea, #inquiry select {
+  margin-top: 6px;
+  font-size: 16px;
+  min-height: 46px;
+  min-width: 0;
+}
+#inquiry textarea { resize: vertical; }
+#inquiry input:focus-visible,
+#inquiry textarea:focus-visible,
+#inquiry select:focus-visible,
+#inquiry button:focus-visible,
+#inquiry summary:focus-visible,
+#inquiry a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#inquiry #email-feedback { margin: 6px 0 0; color: var(--muted); }
+#inquiry #email-feedback.email-error { color: #a42626; }
+#inquiry #email-feedback.email-ok { color: #21633b; }
+body.dark #inquiry #email-feedback.email-error { color: #ffaaaa; }
+body.dark #inquiry #email-feedback.email-ok { color: #a4e5b7; }
+.cl-contact-build {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cl-contact-build:hover { border-color: var(--gold); }
+.cl-inquiry-estimate {
+  padding: 14px;
+  border-radius: 10px;
+}
+.cl-inquiry-estimate summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+}
+.cl-inquiry-estimate summary::-webkit-details-marker { display: none; }
+.cl-inquiry-estimate summary span {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.cl-inquiry-estimate summary span::before { content: "+"; font-size: 16px; letter-spacing: 0; }
+.cl-inquiry-estimate[open] summary span::before { content: "−"; }
+.cl-inquiry-estimate summary strong { font-size: 21px; white-space: nowrap; }
+.cl-inquiry-estimate .cl-price-list {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin: 12px 0;
+  overflow: hidden;
+}
+.cl-inquiry-estimate .cl-price-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 8px;
+  align-items: start;
+  padding: 10px;
+  font-size: 13px;
+}
+.cl-inquiry-estimate .cl-price-list > div:last-child { border-bottom: 0; }
+.cl-inquiry-estimate .cl-price-list dt { color: var(--muted); overflow-wrap: anywhere; }
+.cl-inquiry-estimate .cl-price-list dd { line-height: 1.5; }
+.cl-inquiry-estimate .cl-quote-total { background: var(--panel); }
+.cl-inquiry-estimate .cl-quote-total dt,
+.cl-inquiry-estimate .cl-quote-total dd { color: var(--gold); font-weight: 750; }
+.cl-inquiry-estimate small { display: block; font-size: 12px; line-height: 1.55; }
+.cl-edit-estimate { display: inline-block; color: var(--gold); font-size: 13px; font-weight: 650; margin-top: 12px; text-decoration: underline; text-underline-offset: 3px; }
+#turnstile-widget { min-width: 0; max-width: 100%; }
+#inquiry .cl-contact-submit { width: 100%; min-height: 48px; }
+#inquiry button:disabled { cursor: not-allowed; }
+#inquiry #status { padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); margin: 0; }
+.cl-contact-privacy { font-size: 12px; line-height: 1.55; }
+@media (max-width: 800px) { #contact { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) {
+  .cl-contact-grid { grid-template-columns: minmax(0, 1fr); }
+  #contact { padding-inline: 14px; }
+  .cl-inquiry-estimate { padding: 10px; }
+  .cl-inquiry-estimate .cl-price-list > div { padding: 8px; }
+  .cl-inquiry-estimate summary strong { font-size: 18px; }
+}
+
+/* Quote handoff: the already-selected package is shown only in the estimate. */
+#inquiry #project-type-field[hidden] { display: none !important; }
+.cl-estimate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-top: 12px;
+}
+.cl-estimate-actions .cl-edit-estimate { margin: 0; }
+#inquiry .cl-remove-estimate {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+#inquiry .cl-remove-estimate:hover { color: var(--gold); }

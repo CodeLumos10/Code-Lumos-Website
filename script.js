@@ -118,8 +118,11 @@ const email = document.querySelector("#email"),
   feedback = document.querySelector("#email-feedback");
 function validateEmail() {
   const value = email.value.trim();
+  const [local] = value.split("@");
   const valid =
-    /^[^\s@]+@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i.test(value) &&
+    value.length <= 254 && local.length <= 64 && !local.startsWith(".") &&
+    !local.endsWith(".") && !local.includes("..") &&
+    /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(value) &&
     !email.validity.typeMismatch;
   email.setCustomValidity(valid ? "" : "Please provide a valid email address.");
   email.setAttribute("aria-invalid", String(!valid));
@@ -139,7 +142,6 @@ const verificationStatus = document.getElementById("verification-status");
 const retryVerification = document.getElementById("verification-retry");
 const WORKER_URL = "https://code-lumos-email.roberto-m-lumos.workers.dev";
 let widgetId = null, verificationToken = "", sending = false, initializing = false;
-let sent = false;
 
 function setStatus(message, kind = "") {
   status.textContent = message;
@@ -147,8 +149,10 @@ function setStatus(message, kind = "") {
 }
 
 function updateSubmit() {
-  submit.disabled = sending || sent || !verificationToken;
-  submit.textContent = sending ? "Sending inquiry…" : sent ? "Inquiry sent ✓" : "Send inquiry ↗";
+  submit.disabled = sending || !verificationToken;
+  const isQuote = Boolean(form.dataset.quote);
+  submit.textContent = sending ? (isQuote ? "Sending quote request…" : "Sending inquiry…")
+    : (isQuote ? "Send quote request ↗" : "Send inquiry ↗");
 }
 
 function verificationFailed(message) {
@@ -175,7 +179,7 @@ function loadTurnstile() {
 }
 
 async function initializeVerification() {
-  if (initializing || sent) return;
+  if (initializing || sending) return;
   initializing = true;
   retryVerification.hidden = true;
   verificationToken = "";
@@ -226,25 +230,28 @@ initializeVerification();
 
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (sending || sent || !validateEmail() || !form.reportValidity()) return;
+  if (sending || !validateEmail() || !form.reportValidity()) return;
   if (!verificationToken) {
     setStatus("Please complete the security verification first.", "error");
     return;
   }
   const values = new FormData(form);
+  const quote = form.dataset.quote ? JSON.parse(form.dataset.quote) : null;
   const payload = {
     name: String(values.get("name") || "").trim(),
     business: String(values.get("business") || "").trim(),
     email: String(values.get("email") || "").trim(),
-    type: String(values.get("type") || ""),
+    type: quote ? form.elements.namedItem("type").value : String(values.get("type") || ""),
     message: String(values.get("message") || "").trim(),
     honeypot: String(values.get("_honey") || ""),
-    quote: form.dataset.quote ? JSON.parse(form.dataset.quote) : null,
+    quote,
     token: verificationToken
   };
   sending = true;
+  form.setAttribute("aria-busy", "true");
   updateSubmit();
-  setStatus("Sending your inquiry…");
+  setStatus(quote ? "Sending your quote request…" : "Sending your inquiry…");
+  let accepted = false;
   try {
     const response = await fetch(WORKER_URL + "/inquiry", {
       method: "POST",
@@ -258,28 +265,35 @@ form.addEventListener("submit", async e => {
       setStatus(result.message || "Your inquiry could not be sent. Please try again.", "error");
       return;
     }
-    sent = true;
-    setStatus("Thank you! Your inquiry was submitted. We look forward to discussing your project.", "success");
-    form.reset();
-    feedback.textContent = "Please enter an email address you can access.";
-    feedback.className = "";
-    email.setCustomValidity("");
-    email.removeAttribute("aria-invalid");
-    if (widgetId !== null && window.turnstile) window.turnstile.remove(widgetId);
-    widgetId = null;
-    verificationStatus.textContent = "";
-    retryVerification.hidden = true;
+    accepted = true;
   } catch {
     setStatus("We could not confirm delivery. Please contact us at roberto.m.lumos@gmail.com if needed.", "error");
   } finally {
     sending = false;
+    form.removeAttribute("aria-busy");
     verificationToken = "";
-    updateSubmit();
-    if (!sent) {
+    if (accepted) {
+      form.reset();
+      form.dispatchEvent(new Event("cl:clear-quote"));
+      feedback.textContent = "Please enter an email address you can access.";
+      feedback.className = "";
+      email.setCustomValidity("");
+      email.removeAttribute("aria-invalid");
+      setStatus(quote
+        ? "Thank you! Your quote request was submitted. We look forward to discussing your project."
+        : "Thank you! Your inquiry was submitted. We look forward to discussing your project.", "success");
+      // A verified token is single-use. Prepare a fresh widget for the next inquiry.
+      initializeVerification();
+    } else {
       verificationStatus.textContent = "Please complete a fresh verification before retrying.";
       retryVerification.hidden = false;
     }
+    updateSubmit();
   }
+});
+form.addEventListener("cl:quote-changed", updateSubmit);
+form.addEventListener("input", () => {
+  if (status.dataset.kind === "success") setStatus("");
 });
 
 // CODE LUMOS — animated statistics and continuous testimonials

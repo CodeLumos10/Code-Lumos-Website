@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Code Lumos | Your vision. Brought to light.</title>
-    <link rel="stylesheet" href="style.css?v=email1" />
+    <link rel="stylesheet" href="style.css?v=email3" />
   </head>
   <body>
     <header>
@@ -353,69 +353,63 @@
           </p>
           <p>We'll discuss your goals, budget and the right next steps.</p>
         </div>
-        <div class="card">
+        <div class="card cl-contact-card">
           <form
             id="inquiry"
             action="https://code-lumos-email.roberto-m-lumos.workers.dev/inquiry"
             method="POST"
           >
-            <label
-              >Your name<input required name="name" autocomplete="name" maxlength="120" />
-            </label>
-            <label
-              >Business name<input
-                name="business"
-                autocomplete="organization" maxlength="160"
-              />
-            </label>
-            <label for="email"
-              >Email address *<span id="email-feedback" aria-live="polite"
-                >Please enter an email address you can access.</span
-              >
-              <input
-                id="email"
-                required
-                type="email"
-                name="email"
-                autocomplete="email" maxlength="254"
-                placeholder="you@example.com"
-                aria-describedby="email-feedback"
-              />
-            </label>
-            <label
-              >Project type<select name="type">
-                <option>Not sure yet</option>
-                <option>Single-page website</option>
-                <option>Business website</option>
-                <option>Booking or custom application</option>
-              </select>
-            </label>
-            <label
-              ><span id="message-label">Tell me about your project</span><textarea
-                required
-                name="message"
-                maxlength="4000"
-                rows="4"
-              ></textarea>
-            </label>
-            <div hidden>
-              <label
-                >Leave this empty<input
-                  name="_honey"
-                  tabindex="-1"
-                  autocomplete="off"
-                />
+            <div class="cl-contact-heading">
+              <h3 id="inquiry-heading">Send a project inquiry</h3>
+              <p id="inquiry-description">Share your contact information and tell us what you have in mind.</p>
+            </div>
+            <fieldset class="cl-contact-fields">
+              <legend>Client details</legend>
+              <div class="cl-contact-grid">
+                <label for="client-name">Your name <span aria-hidden="true">*</span>
+                  <input id="client-name" required name="name" autocomplete="name" maxlength="120" placeholder="Your full name" />
+                </label>
+                <label for="business-name">Business name <span class="cl-optional">(optional)</span>
+                  <input id="business-name" name="business" autocomplete="organization" maxlength="160" placeholder="Your business" />
+                </label>
+                <label for="email" class="cl-field-full">Email address <span aria-hidden="true">*</span>
+                  <input id="email" required type="email" name="email" autocomplete="email" maxlength="254"
+                    placeholder="you@example.com" aria-describedby="email-feedback" />
+                  <span id="email-feedback" aria-live="polite">Please enter an email address you can access.</span>
+                </label>
+                <label for="project-type" id="project-type-field" class="cl-field-full">Project type
+                  <select id="project-type" name="type">
+                    <option value="Not sure yet" selected>Not sure yet</option>
+                    <option value="Spark">Spark — $500+</option>
+                    <option value="Illuminate">Illuminate — $1,000+</option>
+                    <option value="Radiance">Radiance — $1,800+</option>
+                  </select>
+                </label>
+              </div>
+            </fieldset>
+            <div id="inquiry-estimate-slot">
+              <a class="cl-contact-build" href="pricing.html#estimator">Build a pricing estimate <span aria-hidden="true">↗</span></a>
+            </div>
+            <fieldset class="cl-contact-fields">
+              <legend>Project message</legend>
+              <label for="project-message">
+                <span id="message-label">Tell me about your project *</span>
+                <textarea id="project-message" required name="message" maxlength="4000" rows="4"
+                  placeholder="What would you like your website to do?"></textarea>
               </label>
+            </fieldset>
+            <div hidden>
+              <label>Leave this empty<input name="_honey" tabindex="-1" autocomplete="off" /></label>
             </div>
             <div id="inquiry-verification" aria-label="Spam verification">
               <div id="turnstile-widget"></div>
               <small id="verification-status" role="status">Preparing secure verification…</small>
               <button type="button" id="verification-retry" class="cl-verification-retry" hidden>Retry verification</button>
             </div>
-            <button class="btn" type="submit" disabled>Send inquiry ↗</button>
-            <small>Your information will be used to respond to your project inquiry. Spam verification is provided by Cloudflare; email delivery is provided by Resend.</small>
-            <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:roberto.m.lumos@gmail.com">roberto.m.lumos@gmail.com</a> directly.</p></noscript>
+            <button class="btn cl-contact-submit" type="submit" disabled>Send inquiry ↗</button>
             <p id="status" role="status"></p>
+            <small class="cl-contact-privacy">Your information will be used to respond to your project inquiry. Spam verification is provided by Cloudflare; email delivery is provided by Resend.</small>
+            <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:roberto.m.lumos@gmail.com">roberto.m.lumos@gmail.com</a> directly.</p></noscript>
           </form>
         </div>
       </section>
@@ -424,7 +418,7 @@
       ✧ Code Lumos · Your vision. Brought to light.<br />
       <small>© 2026 Code Lumos </small>
     </footer>
-    <script src="pricing.js?v=email1"></script>
-    <script src="script.js?v=email1"></script>
+    <script src="pricing.js?v=email3"></script>
+    <script src="script.js?v=email3"></script>
   </body>
 </html>
