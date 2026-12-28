@@ -1,3 +1,42 @@
+// Shared navigation, with the theme retained between pages.
+(() => {
+  const theme = document.querySelector("#theme");
+  const menu = document.querySelector(".menu");
+  const links = document.querySelector(".links");
+  function setTheme(dark) {
+    document.body.classList.toggle("dark", dark);
+    theme.textContent = dark ? "☀ Lumos" : "☾ Nox";
+    theme.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    theme.setAttribute("aria-pressed", String(dark));
+  }
+  if (theme) {
+    let dark = false;
+    try { dark = localStorage.getItem("code-lumos-theme") === "dark"; } catch {}
+    setTheme(dark);
+    theme.addEventListener("click", () => {
+      dark = !document.body.classList.contains("dark");
+      setTheme(dark);
+      try { localStorage.setItem("code-lumos-theme", dark ? "dark" : "light"); } catch {}
+    });
+  }
+  if (menu && links) {
+    const setOpen = open => {
+      links.classList.toggle("open", open);
+      menu.setAttribute("aria-expanded", String(open));
+    };
+    menu.addEventListener("click", () => setOpen(!links.classList.contains("open")));
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && links.classList.contains("open")) { setOpen(false); menu.focus(); }
+    });
+    document.addEventListener("click", e => {
+      if (!links.contains(e.target) && !menu.contains(e.target)) setOpen(false);
+    });
+  }
+})();
+
+// The existing homepage modules only run on the homepage.
+if (document.querySelector("#servicesGrid")) {
 const services = [
   ["✧", "Custom websites", "A professional online home for your business."],
   ["◷", "Online booking", "Make scheduling easier for your customers."],
@@ -10,54 +49,6 @@ document.querySelector("#servicesGrid").innerHTML = services
   .map(
     ([i, t, d]) =>
       `<article class="card"><span class="symbol">${i}</span><h3>${t}</h3><p>${d}</p></article>`,
-  )
-  .join("");
-const prices = [
-  [
-    "Starter",
-    "$400+",
-    "Single-page website",
-    "A polished online presence for new businesses, freelancers and professionals who want customers to find and contact them easily.",
-    [
-      "Custom layout design",
-      "Mobile-friendly layout",
-      "Contact form",
-      "Basic SEO setup",
-    ],
-  ],
-  [
-    "Business",
-    "$800+",
-    "Up to four pages",
-    "A complete business website that showcases your services, builds credibility and gives customers a clear reason to choose you.",
-    [
-      "Everything in Starter",
-      "Photo gallery",
-      "Business services pages",
-      "Custom branding",
-    ],
-  ],
-  [
-    "Advanced",
-    "$1,500+",
-    "Custom functionality",
-    "A tailored website for businesses that need more than an online presence, with interactive tools that simplify everyday operations.",
-    [
-      "Booking systems",
-      "Payment integrations",
-      "Admin dashboard",
-      "Database features",
-    ],
-  ],
-];
-document.querySelector("#prices").innerHTML = prices
-  .map(
-    ([t, p, d, desc, f]) =>
-      `<article class="card"><div class="eyebrow">${t}</div><div class="price">${p}</div><h3>${d}</h3><p class="description">${desc}</p><ul>${f
-        .map((x) => `<li>${x}</li>`)
-        .join(
-          "",
-        )}</ul><a class="btn secondary" href="#contact">Get a quote</a></article>`,
   )
   .join("");
 document.querySelector("#steps").innerHTML = [
@@ -123,19 +114,6 @@ document.querySelector("#faqs").innerHTML = [
 ]
   .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
   .join("");
-const theme = document.querySelector("#theme");
-theme.onclick = () => {
-  const dark = document.body.classList.toggle("dark");
-  theme.textContent = dark ? "☾ Nox" : "☀ Lumos";
-  theme.setAttribute("aria-pressed", dark);
-};
-document
-  .querySelectorAll(".links a")
-  .forEach(
-    (a) =>
-      (a.onclick = () =>
-        document.querySelector(".links").classList.remove("open")),
-  );
 const email = document.querySelector("#email"),
   feedback = document.querySelector("#email-feedback");
 function validateEmail() {
@@ -157,38 +135,152 @@ email.addEventListener("invalid", validateEmail);
 const form = document.querySelector("#inquiry");
 const status = document.querySelector("#status");
 const submit = form.querySelector('button[type="submit"]');
-form.onsubmit = async (e) => {
+const verificationStatus = document.getElementById("verification-status");
+const retryVerification = document.getElementById("verification-retry");
+const WORKER_URL = "https://code-lumos-email.roberto-m-lumos.workers.dev";
+let widgetId = null, verificationToken = "", sending = false, initializing = false;
+let sent = false;
+
+function setStatus(message, kind = "") {
+  status.textContent = message;
+  status.dataset.kind = kind;
+}
+
+function updateSubmit() {
+  submit.disabled = sending || sent || !verificationToken;
+  submit.textContent = sending ? "Sending inquiry…" : sent ? "Inquiry sent ✓" : "Send inquiry ↗";
+}
+
+function verificationFailed(message) {
+  verificationToken = "";
+  verificationStatus.textContent = message;
+  retryVerification.hidden = false;
+  updateSubmit();
+}
+
+function loadTurnstile() {
+  if (window.turnstile?.render) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    const timer = setTimeout(() => {
+      script.remove();
+      reject(new Error("Verification script timed out."));
+    }, 15000);
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.onload = () => { clearTimeout(timer); resolve(); };
+    script.onerror = () => { clearTimeout(timer); script.remove(); reject(new Error("Verification failed to load.")); };
+    document.head.append(script);
+  });
+}
+
+async function initializeVerification() {
+  if (initializing || sent) return;
+  initializing = true;
+  retryVerification.hidden = true;
+  verificationToken = "";
+  updateSubmit();
+  verificationStatus.textContent = "Preparing secure verification…";
+  try {
+    if (location.protocol !== "https:" && location.protocol !== "http:") {
+      throw new Error("Open the published website to send an inquiry.");
+    }
+    if (widgetId !== null && window.turnstile) {
+      window.turnstile.remove(widgetId);
+      widgetId = null;
+    }
+    const response = await fetch(WORKER_URL + "/config", {
+      cache: "no-store", credentials: "omit", signal: AbortSignal.timeout(12000)
+    });
+    if (!response.ok) throw new Error("Secure form is temporarily unavailable.");
+    const data = await response.json();
+    if (!data.siteKey) throw new Error("Secure form is not configured.");
+    await loadTurnstile();
+    widgetId = window.turnstile.render("#turnstile-widget", {
+      sitekey: data.siteKey,
+      action: "inquiry",
+      theme: "auto",
+      size: document.getElementById("turnstile-widget").clientWidth < 300 ? "compact" : "flexible",
+      appearance: "always",
+      "response-field": false,
+      callback(token) {
+        verificationToken = token;
+        verificationStatus.textContent = "Security verification complete.";
+        retryVerification.hidden = true;
+        updateSubmit();
+      },
+      "expired-callback"() { verificationFailed("Verification expired. Please verify again."); },
+      "error-callback"() { verificationFailed("Verification could not be completed. Please try again."); },
+      "timeout-callback"() { verificationFailed("Verification timed out. Please try again."); }
+    });
+    if (!verificationToken) verificationStatus.textContent = "Complete the security verification if prompted.";
+  } catch {
+    verificationFailed("Secure form unavailable. Retry verification or email us at roberto.m.lumos@gmail.com.");
+  } finally {
+    initializing = false;
+  }
+}
+retryVerification.addEventListener("click", initializeVerification);
+updateSubmit();
+initializeVerification();
+
+form.addEventListener("submit", async e => {
   e.preventDefault();
-  if (!validateEmail() || !form.reportValidity()) return;
-  if (form.action.includes("YOUR_FORM_ID")) {
-    status.textContent =
-      "Online inquiries are not configured yet. Please try again later.";
+  if (sending || sent || !validateEmail() || !form.reportValidity()) return;
+  if (!verificationToken) {
+    setStatus("Please complete the security verification first.", "error");
     return;
   }
-  submit.disabled = true;
-  submit.textContent = "Sending…";
-  status.textContent = "Sending your inquiry…";
+  const values = new FormData(form);
+  const payload = {
+    name: String(values.get("name") || "").trim(),
+    business: String(values.get("business") || "").trim(),
+    email: String(values.get("email") || "").trim(),
+    type: String(values.get("type") || ""),
+    message: String(values.get("message") || "").trim(),
+    honeypot: String(values.get("_honey") || ""),
+    quote: form.dataset.quote ? JSON.parse(form.dataset.quote) : null,
+    token: verificationToken
+  };
+  sending = true;
+  updateSubmit();
+  setStatus("Sending your inquiry…");
   try {
-    const response = await fetch(form.action, {
+    const response = await fetch(WORKER_URL + "/inquiry", {
       method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" },
+      credentials: "omit",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(30000)
     });
-    if (!response.ok) throw new Error("Submission failed");
+    const result = await response.json();
+    if (!response.ok || result.ok !== true) {
+      setStatus(result.message || "Your inquiry could not be sent. Please try again.", "error");
+      return;
+    }
+    sent = true;
+    setStatus("Thank you! Your inquiry was submitted. We look forward to discussing your project.", "success");
     form.reset();
+    feedback.textContent = "Please enter an email address you can access.";
+    feedback.className = "";
     email.setCustomValidity("");
     email.removeAttribute("aria-invalid");
-    feedback.className = "";
-    feedback.textContent = "Please enter an email address you can access.";
-    status.textContent =
-      "Thank you for reaching out! Your inquiry has been submitted. I look forward to discussing your project.";
-  } catch (error) {
-    status.textContent = "We could not send your inquiry. Please try again.";
+    if (widgetId !== null && window.turnstile) window.turnstile.remove(widgetId);
+    widgetId = null;
+    verificationStatus.textContent = "";
+    retryVerification.hidden = true;
+  } catch {
+    setStatus("We could not confirm delivery. Please contact us at roberto.m.lumos@gmail.com if needed.", "error");
   } finally {
-    submit.disabled = false;
-    submit.textContent = "Send inquiry ↗";
+    sending = false;
+    verificationToken = "";
+    updateSubmit();
+    if (!sent) {
+      verificationStatus.textContent = "Please complete a fresh verification before retrying.";
+      retryVerification.hidden = false;
+    }
   }
-};
+});
 
 // CODE LUMOS — animated statistics and continuous testimonials
 (() => {
@@ -593,3 +685,5 @@ form.onsubmit = async (e) => {
   updateArrows();
 
 })();
+
+}

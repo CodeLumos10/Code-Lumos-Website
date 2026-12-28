@@ -4,28 +4,24 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Code Lumos | Your vision. Brought to light.</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=email1" />
   </head>
   <body>
     <header>
       <nav>
         <a class="brand" href="#home"> <span>✧</span> CODE LUMOS</a>
-        <button
-          class="theme menu"
-          aria-label="Toggle navigation"
-          onclick="document.querySelector('.links').classList.toggle('open')"
-        >
+        <button class="theme menu" type="button" aria-label="Toggle navigation" aria-controls="site-links" aria-expanded="false">
           ☰
         </button>
-        <div class="links">
+        <div class="links" id="site-links">
           <a href="#services">Services</a>
           <a href="#work">Our work</a>
           <a href="#about">About</a>
-          <a href="#pricing">Pricing</a>
+          <a href="pricing.html">Pricing</a>
           <a href="#faq">FAQ</a>
           <a href="#contact">Contact</a>
         </div>
-        <button class="theme" id="theme" aria-pressed="false">☀ Lumos</button>
+        <button class="theme" id="theme" aria-pressed="false" aria-label="Switch to dark mode">☾ Nox</button>
       </nav>
     </header>
     <main id="home">
@@ -284,20 +280,39 @@
         </div>
       </section>
 
-      <section class="wrap" id="pricing">
+      <section class="wrap cl-pricing-overview" id="pricing">
         <div class="intro">
           <div class="eyebrow">Investment</div>
-          <h2>Clear pricing. Brighter possibilities.</h2>
-          <p>
-            Proposed starting packages. Your final quote is agreed before work
-            begins.
-          </p>
+          <h2>Clear pricing. Brighter <em>possibilities.</em></h2>
+          <p>Professional solutions for every stage of your business. Find the right fit, with a clear quote before work begins.</p>
         </div>
-        <div class="grid" id="prices"></div>
-        <p style="margin-top: 20px">
-          Optional maintenance from $50/month. Hosting, domains and third-party
-          fees are quoted separately.
-        </p>
+        <div class="grid cl-pricing-grid" id="prices"><article class="card cl-plan">
+      <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">✧</span></div>
+      <h3>Spark</h3><p class="cl-plan-description">Establish your online presence.</p>
+      <small>Starting at</small><div class="price">$500<span>+</span></div>
+      <small>One-time development fee</small>
+      <ul class="cl-plan-list"><li>Single-page website</li><li>Mobile-responsive design</li><li>2 revision rounds</li><li>14-day launch support</li></ul>
+      <a class="btn secondary" href="pricing.html?plan=spark#spark">View package ↗</a>
+    </article><article class="card cl-plan cl-plan-featured">
+      <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">✦</span><span class="cl-plan-recommended">Recommended</span></div>
+      <h3>Illuminate</h3><p class="cl-plan-description">Grow your business online.</p>
+      <small>Starting at</small><div class="price">$1,000<span>+</span></div>
+      <small>One-time development fee</small>
+      <ul class="cl-plan-list"><li>Up to 5 pages</li><li>Gallery &amp; analytics</li><li>3 revision rounds</li><li>30-day launch support</li></ul>
+      <a class="btn" href="pricing.html?plan=illuminate#illuminate">View package ↗</a>
+    </article><article class="card cl-plan">
+      <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">☀</span></div>
+      <h3>Radiance</h3><p class="cl-plan-description">Unlock more possibilities.</p>
+      <small>Starting at</small><div class="price">$1,800<span>+</span></div>
+      <small>One-time development fee</small>
+      <ul class="cl-plan-list"><li>Up to 8 pages</li><li>Basic booking &amp; admin tools</li><li>4 revision rounds</li><li>60-day launch support</li></ul>
+      <a class="btn secondary" href="pricing.html?plan=radiance#radiance">View package ↗</a>
+    </article></div>
+        <div class="cl-pricing-links">
+          <a href="pricing.html#photography"><span class="cl-service-symbol" aria-hidden="true">◎</span><span><strong>Professional photography</strong><small>From $150 · Edited images for your business</small></span><span aria-hidden="true">↗</span></a>
+          <a href="pricing.html#care"><span class="cl-service-symbol" aria-hidden="true">◇</span><span><strong>Code Lumos Care</strong><small>Hosting &amp; maintenance from $50/month</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="cl-build-cta"><div class="cl-build-copy"><div class="eyebrow">Make it yours</div><h3>Build your <em>website.</em></h3><p>Choose a package, personalize it with additional services and see your estimated project cost instantly.</p></div><div class="cl-build-actions"><a class="btn" href="pricing.html#estimator">Build your website</a><a class="cl-build-secondary" href="pricing.html">View full pricing</a></div></div>
       </section>
       <section class="band">
         <div class="wrap">
@@ -341,16 +356,16 @@
         <div class="card">
           <form
             id="inquiry"
-            action="https://formspree.io/f/YOUR_FORM_ID"
+            action="https://code-lumos-email.roberto-m-lumos.workers.dev/inquiry"
             method="POST"
           >
             <label
-              >Your name<input required name="name" autocomplete="name" />
+              >Your name<input required name="name" autocomplete="name" maxlength="120" />
             </label>
             <label
               >Business name<input
                 name="business"
-                autocomplete="organization"
+                autocomplete="organization" maxlength="160"
               />
             </label>
             <label for="email"
@@ -362,7 +377,7 @@
                 required
                 type="email"
                 name="email"
-                autocomplete="email"
+                autocomplete="email" maxlength="254"
                 placeholder="you@example.com"
                 aria-describedby="email-feedback"
               />
@@ -376,26 +391,30 @@
               </select>
             </label>
             <label
-              >Tell me about your project<textarea
+              ><span id="message-label">Tell me about your project</span><textarea
                 required
                 name="message"
+                maxlength="4000"
                 rows="4"
               ></textarea>
             </label>
             <div hidden>
               <label
                 >Leave this empty<input
-                  name="_gotcha"
+                  name="_honey"
                   tabindex="-1"
                   autocomplete="off"
                 />
               </label>
             </div>
-            <button class="btn" type="submit">Send inquiry ↗</button>
-            <small
-              >Your information will be used to respond to your project
-              inquiry.</small
-            >
+            <div id="inquiry-verification" aria-label="Spam verification">
+              <div id="turnstile-widget"></div>
+              <small id="verification-status" role="status">Preparing secure verification…</small>
+              <button type="button" id="verification-retry" class="cl-verification-retry" hidden>Retry verification</button>
+            </div>
+            <button class="btn" type="submit" disabled>Send inquiry ↗</button>
+            <small>Your information will be used to respond to your project inquiry. Spam verification is provided by Cloudflare; email delivery is provided by Resend.</small>
+            <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:roberto.m.lumos@gmail.com">roberto.m.lumos@gmail.com</a> directly.</p></noscript>
             <p id="status" role="status"></p>
           </form>
         </div>
@@ -405,6 +424,7 @@
       ✧ Code Lumos · Your vision. Brought to light.<br />
       <small>© 2026 Code Lumos </small>
     </footer>
-    <script src="script.js"></script>
+    <script src="pricing.js?v=email1"></script>
+    <script src="script.js?v=email1"></script>
   </body>
 </html>
