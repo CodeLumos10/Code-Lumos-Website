@@ -1721,3 +1721,79 @@ button,input,select,textarea{font-family:CLZero,system-ui,sans-serif}
 #about .cl-portrait[hidden] { display: none; }
 @media(max-width:800px) { #about .cl-founder { grid-template-columns: 1fr; } #about .cl-portrait, #about .cl-photo-placeholder { width: min(100%, 420px); height: auto; min-height: 0; aspect-ratio: 1; object-fit: contain; justify-self: center; } }
 
+
+/* ==========================================================
+   CODE LUMOS — Unified typography system (Lumos and Nox)
+   DM Sans is the freely available ABC Oracle-inspired preview
+   family. CLZero remains first to preserve the slashed zero.
+   Change these tokens to adjust both pages together.
+   ========================================================== */
+:root {
+  --cl-type-family: CLZero, "ABC Oracle", "DM Sans", system-ui, sans-serif;
+  --cl-type-hero: clamp(36px, 5.6vw, 76px);
+  --cl-type-title: clamp(30px, 4vw, 44px);
+  --cl-type-subtitle: 22px;
+  --cl-type-body: 16px;
+  --cl-type-eyebrow: 12px;
+  --cl-type-body-leading: 1.65;
+}
+
+/* Legacy component rules set fonts independently, including font
+   shorthands. These deliberate role-level overrides give every
+   heading and paragraph the same tokens, regardless of section. */
+body,
+button, input, select, textarea,
+h1, h2, h3, h4, h5, h6, p,
+.price, .cl-stat strong, .cl-plan-choice strong,
+.cl-payment-steps strong, .cl-care-panel .price span,
+.portfolio-placeholder, .mock strong, .cl-inquiry-estimate summary strong {
+  font-family: var(--cl-type-family) !important;
+  font-variant-numeric: slashed-zero;
+}
+body {
+  font-size: var(--cl-type-body);
+  line-height: var(--cl-type-body-leading);
+}
+h1 {
+  font-size: var(--cl-type-hero) !important;
+  font-weight: 500 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.045em !important;
+}
+h2 {
+  font-size: var(--cl-type-title) !important;
+  font-weight: 500 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.035em !important;
+}
+h3, h4, h5, h6 {
+  font-size: var(--cl-type-subtitle) !important;
+  font-weight: 600 !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.025em !important;
+}
+h1 em, h2 em, h3 em {
+  font-weight: inherit !important;
+}
+p {
+  font-size: var(--cl-type-body) !important;
+  line-height: var(--cl-type-body-leading) !important;
+}
+.eyebrow, .portfolio-category, .cl-contact-fields legend {
+  font-family: var(--cl-type-family) !important;
+  font-size: var(--cl-type-eyebrow) !important;
+  font-weight: 700 !important;
+  line-height: 1.45 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase;
+}
+.price, .cl-stat strong, .cl-plan-choice strong,
+.cl-payment-steps strong, .cl-inquiry-estimate summary strong {
+  font-weight: 600;
+  font-variant-numeric: slashed-zero tabular-nums;
+}
+@media (max-width: 500px) {
+  :root {
+    --cl-type-subtitle: 20px;
+  }
+}
