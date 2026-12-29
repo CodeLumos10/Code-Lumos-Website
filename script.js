@@ -318,22 +318,24 @@ form.addEventListener("input", () => {
     group.append(card);
   });
   track.append(group);
-  const clone = group.cloneNode(true);
-  clone.setAttribute("aria-hidden", "true");
-  if (items.length > 1) track.append(clone);
-  // Avoid blank space when only a few reviews are available.
-  function updateMotion() {
-    const enough =
-      group.offsetHeight >=
-      section.querySelector(".cl-review-window").clientHeight;
-
-      layout.classList.toggle(
-        "is-paused",
-      items.length === 1 || !enough || reduced.matches);  
+  if (items.length === 1) {
+    layout.classList.add("single-review");
+  } else {
+    layout.classList.add("multiple-reviews");
+    const clone = group.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    track.append(clone);
+    const updateMotion = () => {
+      const height = group.getBoundingClientRect().height;
+      section.style.setProperty("--review-height", `${Math.min(height, 420)}px`);
+      section.style.setProperty("--review-duration", `${Math.max(12, items.length * 6)}s`);
+      layout.classList.toggle("is-paused", reduced.matches);
+    };
+    window.addEventListener("resize", updateMotion);
+    reduced.addEventListener("change", updateMotion);
+    if ("ResizeObserver" in window) new ResizeObserver(updateMotion).observe(group);
+    updateMotion();
   }
-  window.addEventListener("resize", updateMotion);
-  reduced.addEventListener("change", updateMotion);
-  updateMotion();
 })();
 
 
