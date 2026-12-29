@@ -27,14 +27,14 @@ const CL_PRICING = {
     {
       "id": "brand-in-focus",
       "name": "Brand in Focus",
-      "price": 275,
+      "price": 250,
       "count": 25
     },
     {
       "id": "full-exposure",
       "name": "Full Exposure",
-      "price": 450,
-      "count": 50
+      "price": 375,
+      "count": 35
     }
   ],
   "extras": [
@@ -71,25 +71,25 @@ const CL_PRICING = {
     {
       "id": "booking",
       "name": "Online booking system",
-      "price": 400,
+      "price": 300,
       "kind": "check"
     },
     {
       "id": "payment",
       "name": "Payment integration",
-      "price": 250,
+      "price": 200,
       "kind": "check"
     },
     {
       "id": "dashboard",
       "name": "Custom admin dashboard",
-      "price": 600,
+      "price": 500,
       "kind": "check"
     },
     {
       "id": "database",
       "name": "Database integration",
-      "price": 350,
+      "price": 300,
       "kind": "check"
     },
     {
@@ -158,6 +158,17 @@ const CL_PRICING = {
   const params = new URLSearchParams(location.search);
   const plan = $("estimate-plan"), photo = $("estimate-photo"), care = $("estimate-care");
   if (plan && photo && care) {
+    let displayedTotal = null, targetTotal = null, frame = 0;
+    function animateTotal(total) {
+      if (targetTotal===total) return;
+      targetTotal=total; cancelAnimationFrame(frame);
+      const el=$("estimate-total"), reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.setAttribute("aria-live", "off");
+      if (displayedTotal===null || reduced) { displayedTotal=total; el.setAttribute("aria-live", "polite"); el.textContent=money(total)+"+"; return; }
+      const from=displayedTotal, start=performance.now();
+      function tick(now){ const t=Math.min(1,(now-start)/420); displayedTotal=Math.round(from+(total-from)*(1-Math.pow(1-t,3))); if(t>=1) el.setAttribute("aria-live", "polite"); el.textContent=money(displayedTotal)+"+"; if(t<1) frame=requestAnimationFrame(tick); }
+      frame=requestAnimationFrame(tick);
+    }
     const inputs = [...document.querySelectorAll("[data-extra]")];
     const quote = $("estimate-quote");
     const starting = fromParams(params);
@@ -204,7 +215,7 @@ const CL_PRICING = {
           div.append(dt, dd); return div;
         }));
       }
-      $("estimate-total").textContent = money(estimate.total) + "+";
+      animateTotal(estimate.total);
       $("estimate-deposit").textContent = money(estimate.total * .5);
       $("estimate-approval").textContent = money(estimate.total * .25);
       $("estimate-final").textContent = money(estimate.total * .25);

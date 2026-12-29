@@ -36,83 +36,12 @@
 })();
 
 // The existing homepage modules only run on the homepage.
-if (document.querySelector("#servicesGrid")) {
-const services = [
-  ["✧", "Custom websites", "A professional online home for your business."],
-  ["◷", "Online booking", "Make scheduling easier for your customers."],
-  ["◇", "Payment integration", "Connect trusted payment providers."],
-  ["▦", "Admin dashboards", "Manage your content and appointments."],
-  ["↻", "Website maintenance", "Keep your website updated after launch."],
-  ["↗", "Search visibility", "Build a strong foundation for search engines."],
-];
-document.querySelector("#servicesGrid").innerHTML = services
-  .map(
-    ([i, t, d]) =>
-      `<article class="card"><span class="symbol">${i}</span><h3>${t}</h3><p>${d}</p></article>`,
-  )
-  .join("");
-document.querySelector("#steps").innerHTML = [
-  [
-    "Consultation",
-    "We discuss your business, vision and goals to determine the right solution for your website.",
-  ],
-  [
-    "Proposal",
-    "You receive a detailed proposal outlining the project scope, pricing and estimated timeline.",
-  ],
-  [
-    "Development",
-    "Your website is carefully designed and developed around your brand and business needs.",
-  ],
-  [
-    "Review",
-    "You preview your website and provide feedback before we finalize the design.",
-  ],
-  [
-    "Launch",
-    "Your website is thoroughly tested and prepared for a smooth public launch.",
-  ],
-  [
-    "Ongoing Support",
-    "Optional maintenance and technical support help keep your website running smoothly.",
-  ],
-]
-  .map(
+if (document.querySelector("#steps")) {
+document.querySelector("#steps").innerHTML = [["Discover", "Discuss your vision, goals and budget."], ["Design & Develop", "Approve the proposal and begin development."], ["Review & Refine", "Preview your website and request revisions."], ["Launch & Support", "Publish your website and receive ongoing support as agreed."]]
+.map(
     ([t, d], i) =>
       `<div class="step"><b>0${i + 1}</b><h3>${t}</h3><p>${d}</p></div>`,
   )
-  .join("");
-document.querySelector("#faqs").innerHTML = [
-  [
-    "Do I need coding experience?",
-    "No. The technical work is handled for you.",
-  ],
-  [
-    "How long does it take?",
-    "Timing depends on scope, content and feedback. A timeline is included in your proposal.",
-  ],
-  [
-    "Will I own my website?",
-    "Ownership, source code and transfer rights are defined in your written agreement.",
-  ],
-  [
-    "Are monthly payments required?",
-    "Maintenance is optional unless agreed otherwise. Hosting and domains may have recurring costs.",
-  ],
-  [
-    "Can I accept bookings and payments?",
-    "These can be scoped into eligible custom projects.",
-  ],
-  [
-    "What if I need changes?",
-    "Revision limits and additional work are agreed in advance.",
-  ],
-  [
-    "Will I receive email notifications from my website?",
-    "Contact and inquiry forms can be configured to send submission details directly to your designated business email. Any service fees and setup requirements will be outlined in your proposal.",
-  ],
-]
-  .map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`)
   .join("");
 const email = document.querySelector("#email"),
   feedback = document.querySelector("#email-feedback");
@@ -330,18 +259,6 @@ form.addEventListener("input", () => {
       business: "LosTheHairDoctor",
       quote: "Working with Roberto was the best! He made it so simple to follow along with the process to building my website and was so patient with all my questions. ",
       rating: 5
-    },
-    {
-      name: "Carlos Rodriguez",
-      business: "LosTheHairDoctor",
-      quote: "Working with Roberto was the best! He made it so simple to follow along with the process to building my website and was so patient with all my questions. ",
-      rating: 5
-    },
-    {
-      name: "Carlos Rodriguez",
-      business: "LosTheHairDoctor",
-      quote: "Working with Roberto was the best! He made it so simple to follow along with the process to building my website and was so patient with all my questions. ",
-      rating: 5
     }
   ];
   // Preview with index.html?previewReviews=1. Never shown by default.
@@ -366,7 +283,7 @@ form.addEventListener("input", () => {
         "Space for a genuine review about business tools and functionality.",
     },
   ];
-  const items = preview ? samples : reviews;
+  const items = preview ? samples : reviews.filter((r,i,a) => a.findIndex(v => v.name===r.name && v.quote===r.quote)===i);
   if (!items.length) return;
   const section = document.querySelector("#testimonials");
   const track = document.querySelector("#cl-review-track");
@@ -403,7 +320,7 @@ form.addEventListener("input", () => {
   track.append(group);
   const clone = group.cloneNode(true);
   clone.setAttribute("aria-hidden", "true");
-  track.append(clone);
+  if (items.length > 1) track.append(clone);
   // Avoid blank space when only a few reviews are available.
   function updateMotion() {
     const enough =
@@ -412,7 +329,7 @@ form.addEventListener("input", () => {
 
       layout.classList.toggle(
         "is-paused",
-      !enough || reduced.matches);  
+      items.length === 1 || !enough || reduced.matches);  
   }
   window.addEventListener("resize", updateMotion);
   reduced.addEventListener("change", updateMotion);
@@ -444,28 +361,12 @@ form.addEventListener("input", () => {
     },
 
     {
-      title: "Business Website Concept",
-      category: "Small Business Website",
-      status: "Concept",
-      image: "assets/projects/business-homepage.png",
-      description:
-        "A modern website concept designed to help small businesses showcase their services, establish credibility and generate customer inquiries.",
-      features: [
-        "Responsive design",
-        "Service pages",
-        "Contact forms",
-        "Professional branding",
-        "SEO foundation"
-      ]
-    }, 
-
-    {
       title: "Rosey Bakery",
       category: "Small Business Website",
       status: "Concept",
-      image: "assets/projects/business-homepage.png",
+      image: "",
       description:
-        "A modern website concept designed to help small businesses showcase their services, establish credibility and generate customer inquiries.",
+        "A bakery website concept with product showcases, brand storytelling and an approachable inquiry experience.",
       features: [
         "Responsive design",
         "Service pages",

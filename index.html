@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Code Lumos | Your vision. Brought to light.</title>
-    <link rel="stylesheet" href="style.css?v=email3" />
+    <link rel="stylesheet" href="style.css?v=option-a-20261228" />
   </head>
   <body>
     <header>
@@ -14,11 +14,11 @@
           ☰
         </button>
         <div class="links" id="site-links">
-          <a href="#services">Services</a>
+          <a href="#advantage">Benefits</a>
           <a href="#work">Our work</a>
           <a href="#about">About</a>
           <a href="pricing.html">Pricing</a>
-          <a href="#faq">FAQ</a>
+          
           <a href="#contact">Contact</a>
         </div>
         <button class="theme" id="theme" aria-pressed="false" aria-label="Switch to dark mode">☾ Nox</button>
@@ -35,7 +35,7 @@
             idea to launch.
           </p>
           <div class="actions">
-            <a class="btn" href="#contact">Start your project ↗</a>
+            <a class="btn" href="pricing.html#estimator">Build your website ↗</a>
             <a class="btn secondary" href="#work">Explore our work</a>
           </div>
           <small>Free consultation. No pressure. No obligation.</small>
@@ -56,7 +56,93 @@
         <div><span>✓</span> Direct developer support</div>
         <div><span>✓</span> Clear ownership terms</div>
       </div>
-      <section class="wrap cl-advantage" id="advantage">
+      
+      <div class="layout-proof"><section class="band" id="work">
+  <div class="wrap">
+
+    <div class="intro">
+      
+      <div class="eyebrow">Selected work</div><h2>Ideas taking shape.</h2>
+      <p>
+        Explore our projects and concepts.
+      </p>
+    </div>
+
+    <div class="portfolio-navigation">
+      <button
+        class="portfolio-arrow"
+        id="portfolio-prev"
+        type="button"
+        aria-label="Previous project"
+      >&#8592;</button>
+
+      <button
+        class="portfolio-arrow"
+        id="portfolio-next"
+        type="button"
+        aria-label="Next project"
+      >&#8594;</button>
+    </div>
+
+    <div
+      class="portfolio-track"
+      id="portfolio-track"
+      aria-label="Selected projects"
+    ></div>
+
+  </div>
+</section><dialog class="project-modal" id="project-modal">
+
+  <div class="project-modal-header">
+    <div>
+      <div class="eyebrow">Project preview</div>
+      <h2 id="project-title"></h2>
+    </div>
+
+    <button
+      class="project-close"
+      id="project-close"
+      type="button"
+      aria-label="Close project preview"
+    >&times;</button>
+  </div>
+
+  <div class="project-preview-image">
+    <img id="project-image" alt="" hidden />
+    <p id="project-placeholder">
+      Project preview coming soon.
+    </p>
+  </div>
+
+  <div class="project-details">
+    <span id="project-status"></span>
+
+    <h3>About this project</h3>
+    <p id="project-description"></p>
+
+    <h3>Project features</h3>
+    <div id="project-features"></div>
+  </div>
+
+</dialog><section class="band" id="testimonials" hidden>
+        <div class="wrap cl-review-layout">
+          <div>
+            
+            <div class="eyebrow">Testimonials</div><h2>What our clients say.</h2>
+            
+            <p id="cl-review-note" hidden>
+              Demonstration only — these are not actual customer reviews.
+            </p>
+          </div>
+          <div
+            class="cl-review-window"
+            tabindex="0"
+            aria-label="Client testimonials"
+          >
+            <div class="cl-review-track" id="cl-review-track"></div>
+          </div>
+        </div>
+      </section></div><div class="layout-value"><section class="wrap cl-advantage" id="advantage">
         <div class="intro">
           <div class="eyebrow">The digital advantage</div>
           <h2>Your business deserves to be seen.</h2>
@@ -78,29 +164,16 @@
             <strong>1-on-1</strong><span>Direct communication</span>
           </div>
           <div class="cl-stat">
-            <strong><span data-count="3">3</span> steps</strong
-            ><span>Plan · Build · Launch</span>
+            <strong>SEO</strong><span>Built to be found</span>
           </div>
         </div>
-      </section>
-      <section class="wrap" id="services">
-        <div class="intro">
-          <div class="eyebrow">What we do</div>
-          <h2>Everything you need to shine online.</h2>
-          <p>
-            Technology made simple, with solutions built around your business.
-          </p>
-        </div>
-        <div class="grid" id="servicesGrid"></div>
-      </section>
-      <section class="band" id="benefits">
+      </section><section class="band" id="benefits">
         <div class="wrap">
           <div class="intro cl-center">
             <div class="eyebrow">Built with purpose</div>
             <h2>Designed for more than appearance.</h2>
             <p>
-              Thoughtful digital solutions that help your business make a
-              stronger impression and connect with customers.
+              Thoughtful design that helps visitors take the next step.
             </p>
           </div>
           <div class="cl-benefits">
@@ -137,221 +210,75 @@
               </p>
             </article>
           </div>
-          <div class="cl-center cl-cta">
-            <a class="btn" href="#contact">Let's discuss your goals ↗</a>
-          </div>
+          
         </div>
-      </section>
-      
-<!-- SELECTED WORK -->
-<section class="band" id="work">
-  <div class="wrap">
-
-    <div class="intro">
-      <div class="eyebrow">Selected work</div>
-      <h2>Ideas taking shape.</h2>
-      <p>
-        Explore the kinds of experiences Code Lumos
-        is building.
-      </p>
-    </div>
-
-    <div class="portfolio-navigation">
-      <button
-        class="portfolio-arrow"
-        id="portfolio-prev"
-        type="button"
-        aria-label="Previous project"
-      >&#8592;</button>
-
-      <button
-        class="portfolio-arrow"
-        id="portfolio-next"
-        type="button"
-        aria-label="Next project"
-      >&#8594;</button>
-    </div>
-
-    <div
-      class="portfolio-track"
-      id="portfolio-track"
-      aria-label="Selected projects"
-    ></div>
-
-  </div>
-</section>
-
-<!-- PROJECT PREVIEW POPUP -->
-<dialog class="project-modal" id="project-modal">
-
-  <div class="project-modal-header">
-    <div>
-      <div class="eyebrow">Project preview</div>
-      <h2 id="project-title"></h2>
-    </div>
-
-    <button
-      class="project-close"
-      id="project-close"
-      type="button"
-      aria-label="Close project preview"
-    >&times;</button>
-  </div>
-
-  <div class="project-preview-image">
-    <img id="project-image" alt="" hidden />
-    <p id="project-placeholder">
-      Project preview coming soon.
-    </p>
-  </div>
-
-  <div class="project-details">
-    <span id="project-status"></span>
-
-    <h3>About this project</h3>
-    <p id="project-description"></p>
-
-    <h3>Project features</h3>
-    <div id="project-features"></div>
-  </div>
-
-</dialog>
-
-      <section class="wrap" id="about">
-        <div class="intro cl-center">
-          <div class="eyebrow">Behind the light</div>
-          <h2>Meet the founder.</h2>
-          <p>Real people. Meaningful connections. Purposeful development.</p>
-        </div>
-        <div class="cl-founder">
-          <!-- Replace this placeholder with <img class="cl-portrait" src="founder.jpg" alt="Portrait of Roberto Molina Jr"> when your photo is ready. -->
-          <img
-            class="cl-portrait"
-            src="assets/founder.png"
-            alt="illustrated portrait of Roberto Molina Jr"
-          />
-          <article class="cl-founder-copy">
-            <div class="eyebrow">Founder &amp; web developer</div>
-            <h3>Roberto Molina Jr</h3>
-            <p>
-              I started Code Lumos with a simple vision: to help businesses
-              establish a professional digital presence without making the
-              process unnecessarily complicated or expensive.
-            </p>
-            <p>
-              I believe every business deserves a website that reflects the
-              quality of its work. My approach combines thoughtful design,
-              functionality and personal communication.
-            </p>
-            <p>
-              When you work with Code Lumos, you work directly with the person
-              building your website.
-            </p>
-            <strong>Bringing your vision to light.</strong>
-          </article>
-        </div>
-        <div class="card cl-promise">
-          <h3>Clarity at every step.</h3>
-          <p>
-            Clear written quotes. Defined revisions. Transparent recurring
-            costs. Ownership and transfer terms explained before development
-            begins.
-          </p>
-        </div>
-      </section>
-      <!-- Testimonials remain hidden until genuine, approved reviews are added in script.js. -->
-      <section class="band" id="testimonials" hidden>
-        <div class="wrap cl-review-layout">
-          <div>
-            <div class="eyebrow">Client experiences</div>
-            <h2>What our clients say.</h2>
-            <p>Meaningful partnerships. Real experiences.</p>
-            <p id="cl-review-note" hidden>
-              Demonstration only — these are not actual customer reviews.
-            </p>
-          </div>
-          <div
-            class="cl-review-window"
-            tabindex="0"
-            aria-label="Client testimonials"
-          >
-            <div class="cl-review-track" id="cl-review-track"></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="wrap cl-pricing-overview" id="pricing">
+      </section></div><section class="wrap cl-pricing-overview" id="pricing">
         <div class="intro">
-          <div class="eyebrow">Investment</div>
+          
           <h2>Clear pricing. Brighter <em>possibilities.</em></h2>
-          <p>Professional solutions for every stage of your business. Find the right fit, with a clear quote before work begins.</p>
+          <p>Choose a starting package. Customize it to fit your business.</p>
         </div>
         <div class="grid cl-pricing-grid" id="prices"><article class="card cl-plan">
       <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">✧</span></div>
       <h3>Spark</h3><p class="cl-plan-description">Establish your online presence.</p>
       <small>Starting at</small><div class="price">$500<span>+</span></div>
       <small>One-time development fee</small>
-      <ul class="cl-plan-list"><li>Single-page website</li><li>Mobile-responsive design</li><li>2 revision rounds</li><li>14-day launch support</li></ul>
-      <a class="btn secondary" href="pricing.html?plan=spark#spark">View package ↗</a>
+      
+      
     </article><article class="card cl-plan cl-plan-featured">
       <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">✦</span><span class="cl-plan-recommended">Recommended</span></div>
       <h3>Illuminate</h3><p class="cl-plan-description">Grow your business online.</p>
       <small>Starting at</small><div class="price">$1,000<span>+</span></div>
       <small>One-time development fee</small>
-      <ul class="cl-plan-list"><li>Up to 5 pages</li><li>Gallery &amp; analytics</li><li>3 revision rounds</li><li>30-day launch support</li></ul>
-      <a class="btn" href="pricing.html?plan=illuminate#illuminate">View package ↗</a>
+      
+      
     </article><article class="card cl-plan">
       <div class="cl-plan-top"><span class="cl-plan-symbol" aria-hidden="true">☀</span></div>
       <h3>Radiance</h3><p class="cl-plan-description">Unlock more possibilities.</p>
       <small>Starting at</small><div class="price">$1,800<span>+</span></div>
       <small>One-time development fee</small>
-      <ul class="cl-plan-list"><li>Up to 8 pages</li><li>Basic booking &amp; admin tools</li><li>4 revision rounds</li><li>60-day launch support</li></ul>
-      <a class="btn secondary" href="pricing.html?plan=radiance#radiance">View package ↗</a>
+      
+      
     </article></div>
         <div class="cl-pricing-links">
           <a href="pricing.html#photography"><span class="cl-service-symbol" aria-hidden="true">◎</span><span><strong>Professional photography</strong><small>From $150 · Edited images for your business</small></span><span aria-hidden="true">↗</span></a>
           <a href="pricing.html#care"><span class="cl-service-symbol" aria-hidden="true">◇</span><span><strong>Code Lumos Care</strong><small>Hosting &amp; maintenance from $50/month</small></span><span aria-hidden="true">↗</span></a>
         </div>
-        <div class="cl-build-cta"><div class="cl-build-copy"><div class="eyebrow">Make it yours</div><h3>Build your <em>website.</em></h3><p>Choose a package, personalize it with additional services and see your estimated project cost instantly.</p></div><div class="cl-build-actions"><a class="btn" href="pricing.html#estimator">Build your website</a><a class="cl-build-secondary" href="pricing.html">View full pricing</a></div></div>
-      </section>
-      <section class="band">
+        <div class="compact-pricing-action"><a class="btn" href="pricing.html#estimator">Explore pricing &amp; build your website ↗</a><a class="compact-link" href="pricing.html#packages">Compare packages</a></div></section><section class="band" id="process-compact">
         <div class="wrap">
           <div class="intro">
-            <div class="eyebrow">Our process</div>
+            
             <h2>From first spark to launch.</h2>
           </div>
           <div class="steps" id="steps"></div>
         </div>
-      </section>
-      <section class="band" id="faq">
-        <div class="wrap faq-container">
-          <div class="faq-heading">
-            <div class="eyebrow">Frequently Asked Questions</div>
-
-            <h2>Clarity before commitment.</h2>
-
-            <p>Everything you need to feel confident getting started.</p>
-          </div>
-
-          <div class="faq-grid" id="faqs"></div>
-
-          <div class="faq-footer">
-            <p>
-              Still have questions?
-              <a href="#contact">Let's connect ↗</a>
-            </p>
-          </div>
+      </section><section class="wrap" id="about">
+        <div class="intro cl-center">
+          
+          <h2>Meet the founder.</h2>
+          
         </div>
-      </section>
-      <section class="wrap split" id="contact">
+        <div class="cl-founder">
+          <!-- Replace this placeholder with <img class="cl-portrait" src="founder.jpg" alt="Portrait of Roberto Molina Jr"> when your photo is ready. -->
+          <img
+            class="cl-portrait"
+            src="assets/founder.png" onerror="this.hidden=true;this.nextElementSibling.hidden=false"
+            alt="illustrated portrait of Roberto Molina Jr"
+          /><div class="cl-photo-placeholder" hidden><span>RM</span></div>
+          <article class="cl-founder-copy">
+            <div class="eyebrow">Founder &amp; web developer</div>
+            <h3>Roberto Molina Jr</h3><p>I founded Code Lumos to help small businesses build a professional online presence without unnecessary complexity. I combine thoughtful design, functional websites and personal communication.</p><p>When you work with Code Lumos, you work directly with the person building your website.</p></article>
+        </div>
+        
+      </section><section class="wrap split" id="contact">
         <div>
-          <div class="eyebrow">Let's connect</div>
+          
           <h2>Every great idea starts with a spark.</h2>
           <p>
             Tell me about your business, even if you aren't sure what kind of
             website you need yet.
           </p>
-          <p>We'll discuss your goals, budget and the right next steps.</p>
+          
         </div>
         <div class="card cl-contact-card">
           <form
@@ -412,13 +339,14 @@
             <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:roberto.m.lumos@gmail.com">roberto.m.lumos@gmail.com</a> directly.</p></noscript>
           </form>
         </div>
-      </section>
-    </main>
+      </section></main>
     <footer>
       ✧ Code Lumos · Your vision. Brought to light.<br />
-      <small>© 2026 Code Lumos </small>
+      <small>© 2026 Code Lumos · <a href="pricing.html#faq">FAQ</a></small>
     </footer>
-    <script src="pricing.js?v=email3"></script>
-    <script src="script.js?v=email3"></script>
-  </body>
+    
+    
+  <script src="pricing.js?v=option-a-20261228"></script>
+<script src="script.js?v=option-a-20261228"></script>
+</body>
 </html>
