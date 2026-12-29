@@ -318,24 +318,33 @@ form.addEventListener("input", () => {
     group.append(card);
   });
   track.append(group);
-  if (items.length === 1) {
-    layout.classList.add("single-review");
-  } else {
-    layout.classList.add("multiple-reviews");
-    const clone = group.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    track.append(clone);
-    const updateMotion = () => {
-      const height = group.getBoundingClientRect().height;
-      section.style.setProperty("--review-height", `${Math.min(height, 420)}px`);
-      section.style.setProperty("--review-duration", `${Math.max(12, items.length * 6)}s`);
-      layout.classList.toggle("is-paused", reduced.matches);
-    };
-    window.addEventListener("resize", updateMotion);
-    reduced.addEventListener("change", updateMotion);
-    if ("ResizeObserver" in window) new ResizeObserver(updateMotion).observe(group);
-    updateMotion();
+  // Duplicate the visual track, not the source review data, for a seamless loop.
+  const clone = group.cloneNode(true);
+  clone.setAttribute("aria-hidden", "true");
+  clone.inert = true;
+  track.append(clone);
+  layout.classList.add("review-loop");
+  const pauseButton = document.getElementById("cl-review-pause");
+  let manuallyPaused = false;
+
+  function updateMotion() {
+    const tallest = Math.max(...Array.from(group.children, card => card.offsetHeight));
+    section.style.setProperty("--review-height", `${tallest + 14}px`);
+    section.style.setProperty("--review-duration", `${Math.max(12, items.length * 9)}s`);
+    layout.classList.toggle("is-paused", reduced.matches || manuallyPaused);
+    pauseButton.hidden = reduced.matches;
+    pauseButton.textContent = manuallyPaused ? "Resume scrolling" : "Pause scrolling";
+    pauseButton.setAttribute("aria-pressed", String(manuallyPaused));
   }
+
+  pauseButton.addEventListener("click", () => {
+    manuallyPaused = !manuallyPaused;
+    updateMotion();
+  });
+  window.addEventListener("resize", updateMotion);
+  reduced.addEventListener("change", updateMotion);
+  if ("ResizeObserver" in window) new ResizeObserver(updateMotion).observe(group);
+  updateMotion();
 })();
 
 

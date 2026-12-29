@@ -1693,28 +1693,31 @@ body,body *{font-variant-numeric:slashed-zero}
 button,input,select,textarea{font-family:CLZero,system-ui,sans-serif}
 
 
-/* Homepage refinements — responsive proportions and genuine review motion. */
-#testimonials .single-review .cl-review-card { animation: cl-review-float 5s ease-in-out infinite; }
-@keyframes cl-review-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-#testimonials .single-review .cl-review-window { padding-block: 9px; }
-#testimonials .single-review .cl-review-window:hover .cl-review-card,
-#testimonials .single-review .cl-review-window:focus-within .cl-review-card { animation-play-state: paused; }
-#testimonials .multiple-reviews:not(.is-paused) .cl-review-window { height: var(--review-height, 360px); overflow: hidden; }
-#testimonials .multiple-reviews:not(.is-paused) .cl-review-track { animation: cl-scroll-down var(--review-duration, 20s) linear infinite; }
-#testimonials .multiple-reviews:not(.is-paused) .cl-review-group { padding-bottom: 14px; }
-#testimonials .multiple-reviews:not(.is-paused) .cl-review-group[aria-hidden="true"] { display: grid; }
-#testimonials .multiple-reviews .cl-review-window:hover .cl-review-track,
-#testimonials .multiple-reviews .cl-review-window:focus-within .cl-review-track { animation-play-state: paused; }
-#process-compact .wrap { padding-block: clamp(52px, 7vw, 88px); }
-#process-compact .intro { text-align: center; margin-bottom: 32px; }
-#process-compact .steps { gap: clamp(14px, 2vw, 24px); }
-#process-compact .step { padding: 24px 20px; border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 16px; background: var(--bg); }
-#process-compact .step b { display: block; font-size: 24px; margin-bottom: 12px; }
-#process-compact .step h3 { font-size: 19px; line-height: 1.3; margin-bottom: 12px; }
-#process-compact .step p { font-size: 15px; line-height: 1.7; margin: 0; }
+/* Homepage refinements — restore the original open process layout and review loop. */
+#testimonials .review-loop:not(.is-paused) .cl-review-window {
+  height: var(--review-height, 260px);
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, black 4%, black 96%, transparent);
+}
+#testimonials .review-loop:not(.is-paused) .cl-review-track {
+  display: flex;
+  flex-direction: column;
+  animation: cl-scroll-down var(--review-duration, 12s) linear infinite;
+}
+#testimonials .review-loop:not(.is-paused) .cl-review-group { padding-bottom: 14px; }
+#testimonials .review-loop:not(.is-paused) .cl-review-group[aria-hidden="true"] { display: grid; }
+#testimonials .review-loop .cl-review-window:hover .cl-review-track,
+#testimonials .review-loop .cl-review-window:focus-within .cl-review-track { animation-play-state: paused; }
+#testimonials .cl-review-pause { font-size: 12px; color: var(--muted); background: transparent; border: 0; padding: 4px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#testimonials .cl-review-pause[hidden] { display: none; }
+#process-compact .intro { text-align: left; margin-bottom: 30px; max-width: none; }
+#process-compact .steps { gap: 14px; }
+#process-compact .step { padding-top: 20px; border-top: 1px solid var(--line); }
+#process-compact .step h3 { line-height: 1.35; }
+#process-compact .step p { margin-bottom: 0; }
 #about .cl-founder { max-width: 1000px; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr); gap: 24px; }
 #about .cl-portrait, #about .cl-photo-placeholder { width: 100%; height: 100%; min-height: 300px; max-height: none; object-fit: cover; }
 #about .cl-founder-copy { padding: clamp(24px, 4vw, 42px); display: flex; flex-direction: column; justify-content: center; }
 #about .cl-portrait[hidden] { display: none; }
 @media(max-width:800px) { #about .cl-founder { grid-template-columns: 1fr; } #about .cl-portrait, #about .cl-photo-placeholder { width: min(100%, 420px); height: auto; min-height: 0; aspect-ratio: 1; object-fit: contain; justify-self: center; } }
-@media(prefers-reduced-motion:reduce) { #testimonials .single-review .cl-review-card, #testimonials .multiple-reviews .cl-review-track { animation: none !important; } }
+
