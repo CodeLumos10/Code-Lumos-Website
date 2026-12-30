@@ -148,7 +148,7 @@ async function initializeVerification() {
     });
     if (!verificationToken) verificationStatus.textContent = "Complete the security verification if prompted.";
   } catch {
-    verificationFailed("Secure form unavailable. Retry verification or email us at roberto.m.lumos@gmail.com.");
+    verificationFailed("Secure form unavailable. Retry verification or email us at hello.codelumos@gmail.com.");
   } finally {
     initializing = false;
   }
@@ -196,7 +196,7 @@ form.addEventListener("submit", async e => {
     }
     accepted = true;
   } catch {
-    setStatus("We could not confirm delivery. Please contact us at roberto.m.lumos@gmail.com if needed.", "error");
+    setStatus("We could not confirm delivery. Please contact us at hello.codelumos@gmail.com if needed.", "error");
   } finally {
     sending = false;
     form.removeAttribute("aria-busy");
@@ -330,7 +330,7 @@ form.addEventListener("input", () => {
   function updateMotion() {
     const tallest = Math.max(...Array.from(group.children, card => card.offsetHeight));
     section.style.setProperty("--review-height", `${tallest + 14}px`);
-    section.style.setProperty("--review-duration", `${Math.max(12, items.length * 9)}s`);
+    section.style.setProperty("--review-duration", `${Math.max(16, items.length * 7.5)}s`);
     layout.classList.toggle("is-paused", reduced.matches || manuallyPaused);
     pauseButton.hidden = reduced.matches;
     pauseButton.textContent = manuallyPaused ? "Resume scrolling" : "Pause scrolling";

@@ -1094,8 +1094,7 @@ input[aria-invalid="true"] {
   mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
 }
 .cl-review-track {
-  --review-duration: 20s;
-  animation: cl-scroll-down var(--review-duration) linear infinite;
+  animation: cl-scroll-down var(--review-duration, 16s) linear infinite;
 }
 .cl-review-group {
   display: grid;
@@ -1702,7 +1701,7 @@ button,input,select,textarea{font-family:CLZero,system-ui,sans-serif}
 #testimonials .review-loop:not(.is-paused) .cl-review-track {
   display: flex;
   flex-direction: column;
-  animation: cl-scroll-down var(--review-duration, 12s) linear infinite;
+  animation: cl-scroll-down var(--review-duration, 16s) linear infinite;
 }
 #testimonials .review-loop:not(.is-paused) .cl-review-group { padding-bottom: 14px; }
 #testimonials .review-loop:not(.is-paused) .cl-review-group[aria-hidden="true"] { display: grid; }

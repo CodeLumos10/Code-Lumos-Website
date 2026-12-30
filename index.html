@@ -7,8 +7,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=unified-typography-20261228" />
-  </head>
+    <link rel="stylesheet" href="style.css?v=legal-email-carousel-20261229" />
+      <link rel="stylesheet" href="legal.css?v=legal-email-20261229" />
+    <meta name="robots" content="index, follow" />
+</head>
   <body>
     <header>
       <nav>
@@ -282,11 +284,12 @@
             Tell me about your business, even if you aren't sure what kind of
             website you need yet.
           </p>
-          
+          <p class="cl-direct-email">Prefer email? <a href="mailto:hello.codelumos@gmail.com">hello.codelumos@gmail.com</a></p>
         </div>
         <div class="card cl-contact-card">
           <form
             id="inquiry"
+            aria-describedby="inquiry-privacy"
             action="https://code-lumos-email.roberto-m-lumos.workers.dev/inquiry"
             method="POST"
           >
@@ -337,20 +340,27 @@
               <small id="verification-status" role="status">Preparing secure verification…</small>
               <button type="button" id="verification-retry" class="cl-verification-retry" hidden>Retry verification</button>
             </div>
+            <small id="inquiry-privacy" class="cl-contact-privacy">We use your details to respond to your inquiry. Read our <a href="legal.html#privacy" target="_blank" rel="noopener">Privacy Policy (opens in a new tab)</a>. Do not send passwords, payment-card details or sensitive information.</small>
             <button class="btn cl-contact-submit" type="submit" disabled>Send inquiry ↗</button>
             <p id="status" role="status"></p>
-            <small class="cl-contact-privacy">Your information will be used to respond to your project inquiry. Spam verification is provided by Cloudflare; email delivery is provided by Resend.</small>
-            <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:roberto.m.lumos@gmail.com">roberto.m.lumos@gmail.com</a> directly.</p></noscript>
+            <noscript><p>Please enable JavaScript to send your inquiry, or email <a href="mailto:hello.codelumos@gmail.com">hello.codelumos@gmail.com</a> directly.</p></noscript>
           </form>
         </div>
       </section></main>
     <footer>
       ✧ Code Lumos · Your vision. Brought to light.<br />
       <small>© 2026 Code Lumos · <a href="pricing.html#faq">FAQ</a></small>
+          <div role="navigation" class="cl-legal-footer" aria-label="Legal policies">
+        <a href="legal.html#privacy">Privacy Policy</a>
+        <a href="legal.html#terms">Terms of Use</a>
+        <a href="legal.html#cookies">Cookie &amp; Storage</a>
+        <a href="legal.html#payments">Payment &amp; Refunds</a>
+        <a href="legal.html#accessibility">Accessibility</a>
+      </div>
     </footer>
     
     
   <script src="pricing.js?v=carousel-spacing-20261228"></script>
-<script src="script.js?v=carousel-spacing-20261228"></script>
+<script src="script.js?v=legal-email-carousel-20261229"></script>
 </body>
 </html>
