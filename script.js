@@ -259,6 +259,12 @@ form.addEventListener("input", () => {
       business: "LosTheHairDoctor",
       quote: "Working with Roberto was the best! He made it so simple to follow along with the process to building my website and was so patient with all my questions. ",
       rating: 5
+    },
+    {
+      name: "Ana Anita",
+      business: "Rosey Bakery",
+      quote: "Code Lumos made it so easy to get all my ideas online. The initial consultation made it so easy to plan out my ideas and with the plan check-in, building my website felt so seamless. Highly recommend.",
+      rating: 5
     }
   ];
   // Preview with index.html?previewReviews=1. Never shown by default.
