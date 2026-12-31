@@ -4,17 +4,17 @@ const CL_PRICING = {
     {
       "id": "spark",
       "name": "Spark",
-      "price": 500
+      "price": 400
     },
     {
       "id": "illuminate",
       "name": "Illuminate",
-      "price": 1000
+      "price": 800
     },
     {
       "id": "radiance",
       "name": "Radiance",
-      "price": 1800
+      "price": 1200
     }
   ],
   "photos": [
@@ -65,31 +65,31 @@ const CL_PRICING = {
     {
       "id": "multilingual",
       "name": "Multilingual website",
-      "price": 250,
+      "price": 175,
       "kind": "check"
     },
     {
       "id": "booking",
       "name": "Online booking system",
-      "price": 300,
+      "price": 250,
       "kind": "check"
     },
     {
       "id": "payment",
       "name": "Payment integration",
-      "price": 200,
+      "price": 175,
       "kind": "check"
     },
     {
       "id": "dashboard",
       "name": "Custom admin dashboard",
-      "price": 500,
+      "price": 300,
       "kind": "check"
     },
     {
       "id": "database",
       "name": "Database integration",
-      "price": 300,
+      "price": 250,
       "kind": "check"
     },
     {
