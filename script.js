@@ -336,7 +336,7 @@ form.addEventListener("input", () => {
   function updateMotion() {
     const tallest = Math.max(...Array.from(group.children, card => card.offsetHeight));
     section.style.setProperty("--review-height", `${tallest + 14}px`);
-    section.style.setProperty("--review-duration", `${Math.max(16, items.length * 7.5)}s`);
+    section.style.setProperty("--review-duration", `${Math.max(13, items.length * 7.5)}s`);
     layout.classList.toggle("is-paused", reduced.matches || manuallyPaused);
     pauseButton.hidden = reduced.matches;
     pauseButton.textContent = manuallyPaused ? "Resume scrolling" : "Pause scrolling";

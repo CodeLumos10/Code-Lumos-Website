@@ -1094,7 +1094,7 @@ input[aria-invalid="true"] {
   mask-image: linear-gradient(transparent, black 12%, black 88%, transparent);
 }
 .cl-review-track {
-  animation: cl-scroll-down var(--review-duration, 16s) linear infinite;
+  animation: cl-scroll-down var(--review-duration, 13s) linear infinite;
 }
 .cl-review-group {
   display: grid;
