@@ -431,7 +431,7 @@ form.addEventListener("input", () => {
 
     card.innerHTML = `
       <div class="portfolio-thumbnail">
-        <img loading="lazy" hidden>
+        <img loading="eager" decoding="async" hidden>
         <span class="portfolio-placeholder"></span>
       </div>
 
@@ -481,6 +481,10 @@ form.addEventListener("input", () => {
 
     if (project.image) {
       thumbnail.src = project.image;
+      if (thumbnail.complete && thumbnail.naturalWidth > 0) {
+        thumbnail.hidden = false;
+        fallback.hidden = true;
+      }
     }
 
     card.addEventListener("click", () => {
