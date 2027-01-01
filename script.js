@@ -365,7 +365,7 @@ form.addEventListener("input", () => {
       title: "Los The Hair Doctor",
       category: "Barber & Booking Website",
       status: "In Development",
-      image: "assets/projects/los-homepage.png",
+      image: "assets/projects/LosTheHairDoctor.webp",
       description:
         "A custom barber website designed to create a professional online presence and simplify the appointment booking experience.",
       features: [
