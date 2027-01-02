@@ -1,6 +1,17 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <script>
+      (() => {
+        const hour = new Date().getHours();
+        let dark = hour >= 18 || hour < 6;
+        try {
+          const choice = sessionStorage.getItem("code-lumos-theme-override");
+          if (choice === "dark" || choice === "light") dark = choice === "dark";
+        } catch {}
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>NYC Web Design for Small Businesses | Code Lumos</title>
@@ -8,7 +19,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=legal-email-carousel-20261229" />
+    <link rel="stylesheet" href="style.css?v=auto-theme-20270101" />
       <link rel="stylesheet" href="legal.css?v=legal-email-20261229" />
     <link rel="stylesheet" href="homepage-cta.css?v=20270101" />
     <meta name="robots" content="index, follow" />
@@ -40,6 +51,7 @@
     </style>
   </head>
   <body>
+    <script>document.body.classList.toggle("dark", document.documentElement.classList.contains("dark"));</script>
     <header>
       <nav>
         <a class="brand" href="#home"> <span>✧</span> CODE LUMOS</a>
@@ -403,6 +415,6 @@
     
     
   <script src="pricing.js?v=pricing-20261230"></script>
-<script src="script.js?v=portfolio-thumbnail-fix-20270101"></script>
+<script src="script.js?v=auto-theme-20270101"></script>
 </body>
 </html>

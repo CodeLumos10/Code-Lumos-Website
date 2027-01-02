@@ -4,19 +4,24 @@
   const menu = document.querySelector(".menu");
   const links = document.querySelector(".links");
   function setTheme(dark) {
+    document.documentElement.classList.toggle("dark", dark);
     document.body.classList.toggle("dark", dark);
     theme.textContent = dark ? "☀ Lumos" : "☾ Nox";
     theme.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     theme.setAttribute("aria-pressed", String(dark));
   }
   if (theme) {
-    let dark = false;
-    try { dark = localStorage.getItem("code-lumos-theme") === "dark"; } catch {}
+    const hour = new Date().getHours();
+    let dark = hour >= 18 || hour < 6;
+    try {
+      const choice = sessionStorage.getItem("code-lumos-theme-override");
+      if (choice === "dark" || choice === "light") dark = choice === "dark";
+    } catch {}
     setTheme(dark);
     theme.addEventListener("click", () => {
       dark = !document.body.classList.contains("dark");
       setTheme(dark);
-      try { localStorage.setItem("code-lumos-theme", dark ? "dark" : "light"); } catch {}
+      try { sessionStorage.setItem("code-lumos-theme-override", dark ? "dark" : "light"); } catch {}
     });
   }
   if (menu && links) {

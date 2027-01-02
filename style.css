@@ -9,6 +9,7 @@
   --button: #292c29;
   --on: #fff;
 }
+html.dark,
 body.dark {
   --bg: #101522;
   --panel: #171e2e;
